@@ -1,0 +1,13 @@
+# Foundry build outputs
+out/
+cache/
+broadcast/
+# Env / keys — NEVER commit
+.env
+*.env
+# Python
+__pycache__/
+*.pyc
+agent/.venv/
+# OS
+.DS_Store

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1565c0"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="560" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#111">Sentinel — AI liquidation guardian</text>
+  <text x="500" y="58" text-anchor="middle" font-size="13" fill="#555">Reactive Omni Buildathon · Track: Reactive Meets AI · a neural network decides, a reactive contract acts</text>
+
+  <!-- Base Sepolia -->
+  <rect x="20" y="80" width="300" height="360" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="170" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#1565c0">Base Sepolia · chain 84532</text>
+
+  <rect x="40" y="125" width="260" height="70" rx="8" fill="#fff" stroke="#90caf9"/>
+  <text x="170" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#111">PriceFeed</text>
+  <text x="170" y="170" text-anchor="middle" font-size="12" fill="#555">mock oracle · mCOL price</text>
+  <text x="170" y="186" text-anchor="middle" font-size="12" fill="#555">emits PriceUpdated</text>
+
+  <rect x="40" y="210" width="260" height="90" rx="8" fill="#fff" stroke="#90caf9"/>
+  <text x="170" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#111">SentinelVault</text>
+  <text x="170" y="255" text-anchor="middle" font-size="12" fill="#555">deposit mCOL · borrow mUSD</text>
+  <text x="170" y="271" text-anchor="middle" font-size="12" fill="#555">protect() — repays debt from reserve</text>
+  <text x="170" y="287" text-anchor="middle" font-size="12" fill="#555">callback-only · emits Protected</text>
+
+  <rect x="40" y="315" width="260" height="70" rx="8" fill="#fff" stroke="#90caf9"/>
+  <text x="170" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="#111">RiskSignal</text>
+  <text x="170" y="360" text-anchor="middle" font-size="12" fill="#555">the AI's on-chain voice</text>
+  <text x="170" y="376" text-anchor="middle" font-size="12" fill="#555">emits SignalUpdated (risk score)</text>
+
+  <!-- AI Agent -->
+  <rect x="360" y="150" width="280" height="220" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="500" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#2e7d32">Sentinel AI Agent (off-chain)</text>
+  <text x="500" y="202" text-anchor="middle" font-size="13" fill="#111">Python · 2-layer MLP (numpy)</text>
+  <text x="500" y="222" text-anchor="middle" font-size="12" fill="#555">5 features: drop, velocity,</text>
+  <text x="500" y="238" text-anchor="middle" font-size="12" fill="#555">volatility, health factor, max drop</text>
+  <text x="500" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#111">score ≥ 70 → publish signal</text>
+  <text x="500" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#111">score &lt; 70 → do nothing</text>
+  <text x="500" y="306" text-anchor="middle" font-size="12" fill="#555">drift 4.4 · crash 90.9</text>
+  <text x="500" y="326" text-anchor="middle" font-size="12" fill="#555">slow fall to $1,500: 11.0</text>
+  <text x="500" y="346" text-anchor="middle" font-size="12" fill="#555">fast crash to $1,500: 90.9</text>
+
+  <!-- Lasna -->
+  <rect x="680" y="80" width="300" height="360" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+  <text x="830" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#7b1fa2">Reactive Lasna · chain 5318007</text>
+
+  <rect x="700" y="125" width="260" height="110" rx="8" fill="#fff" stroke="#ce93d8"/>
+  <text x="830" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#111">SentinelReactive</text>
+  <text x="830" y="170" text-anchor="middle" font-size="12" fill="#555">AbstractReactive · subscribes to</text>
+  <text x="830" y="186" text-anchor="middle" font-size="12" fill="#555">SignalUpdated on Base Sepolia</text>
+  <text x="830" y="206" text-anchor="middle" font-size="12" fill="#555">react(): score ≥ threshold →</text>
+  <text x="830" y="222" text-anchor="middle" font-size="12" fill="#555">requestCallback to Vault.protect()</text>
+
+  <rect x="700" y="250" width="260" height="90" rx="8" fill="#fff" stroke="#ce93d8"/>
+  <text x="830" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#111">Funded in testnet REACT</text>
+  <text x="830" y="295" text-anchor="middle" font-size="12" fill="#555">reactive txs paid by the contract;</text>
+  <text x="830" y="311" text-anchor="middle" font-size="12" fill="#555">the callback is billed to the Vault</text>
+  <text x="830" y="327" text-anchor="middle" font-size="12" fill="#555">on Base Sepolia (native ETH)</text>
+
+  <text x="830" y="380" text-anchor="middle" font-size="12" fill="#555">demo: HF 1.5 → protect() → HF 3.0</text>
+  <text x="830" y="398" text-anchor="middle" font-size="12" fill="#555">debt 8,000 → 4,000 mUSD</text>
+
+  <!-- Arrows: PriceFeed -> Agent -->
+  <line x1="320" y1="160" x2="360" y2="200" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="340" y="160" text-anchor="middle" font-size="11" fill="#2e7d32">watches</text>
+  <!-- Vault -> Agent -->
+  <line x1="320" y1="255" x2="360" y2="260" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="340" y="245" text-anchor="middle" font-size="11" fill="#2e7d32">reads HF</text>
+  <!-- Agent -> RiskSignal -->
+  <line x1="400" y1="370" x2="302" y2="370" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="365" y="400" text-anchor="middle" font-size="11" fill="#2e7d32">publishSignal</text>
+  <!-- RiskSignal -> SentinelReactive (cross-chain event) -->
+  <path d="M 300 350 C 500 90, 500 90, 700 160" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="500" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#1565c0">SignalUpdated event (cross-chain subscription)</text>
+  <!-- SentinelReactive -> Vault (callback) -->
+  <path d="M 700 420 C 500 520, 500 520, 300 300" fill="none" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+  <text x="500" y="505" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">Reactive callback → Vault.protect(user) · only when the model says so</text>
+
+  <text x="500" y="545" text-anchor="middle" font-size="12" fill="#555">The loop: price moves → AI scores the risk → signal on-chain → reactive contract reacts → vault protects the position.</text>
+</svg>
